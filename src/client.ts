@@ -42,10 +42,14 @@ export interface BeliqOptions {
   /**
    * Per-attempt deadline in ms (default 90000). Generous on purpose: beliq runs
    * the full Schematron rule set over a document, so a generate or validate can
-   * take tens of seconds legitimately. Set well above the latency you expect:
-   * a deadline shorter than the server's own means giving up on work that is
-   * still running, and this client does not retry its own timeout, since a
-   * repeat runs the same document again from the start. 0 disables the deadline.
+   * take tens of seconds legitimately. The default sits above one engine run on
+   * the API (75 s) and below the longest one API attempt can take when it
+   * also waits for an engine slot (up to 100 s, 110 s for a generated PDF).
+   * Giving up first means giving up on work that is still running. This
+   * client does not retry its own timeout, since a repeat runs the same
+   * document again from the start; sending the identical request again
+   * within 15 minutes is not charged again, up to 10 repeats. 0 disables the
+   * deadline.
    */
   timeoutMs?: number;
   /**
