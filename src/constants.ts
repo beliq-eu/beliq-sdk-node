@@ -8,9 +8,12 @@
 export const DEFAULT_BASE_URL = 'https://api.beliq.eu';
 
 /**
- * Per-attempt deadline. Sits above the API's own worst case so the server is
- * always the one to answer: a client that gives up first abandons work that is
- * still running, and cannot tell whether the document was produced.
+ * Per-attempt deadline. It sits above one engine run on the API (75 s), so a
+ * slow document gets its answer. It sits below the longest one API attempt
+ * can take when it also waits for an engine slot (up to 100 s, 110 s for a
+ * generated PDF). A client that gives up first cannot tell whether the
+ * document was produced. Sending the identical request again within 15
+ * minutes is not charged again, up to 10 repeats.
  */
 export const DEFAULT_TIMEOUT_MS = 90_000;
 
