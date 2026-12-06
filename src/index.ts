@@ -43,6 +43,7 @@ export type {
   AccountInfo,
   ValidationResult,
   ValidationIssue,
+  ValidationHint,
   Severity,
   ValidationFormat,
   ParseResult,

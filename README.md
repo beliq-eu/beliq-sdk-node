@@ -65,7 +65,8 @@ console.log(generated.xml, generated.meta.schematronVersion);
 // Validate a document. The result names the rules that ran and, when the API states one, the check depth.
 const result = await beliq.validate(generated.xml!, { format: 'auto' });
 if (!result.valid) {
-  for (const issue of result.errors) console.log(issue.ruleId, issue.message);
+  // `hint` is set when beliq recognises the rejected value, e.g. the unit short form `m2` on BR-CL-23.
+  for (const issue of result.errors) console.log(issue.ruleId, issue.message, issue.hint?.text ?? '');
 }
 ```
 
