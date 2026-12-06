@@ -172,7 +172,7 @@ export interface components {
                 startDate?: string;
                 endDate?: string;
             };
-            /** @description Lines nested under this line, at most 64 levels deep with the top-level line as level 1. The 64 is Beliq's own limit, not a format rule. A deeper tree is refused with 422 `VALIDATION_ERROR` before the body is checked against this schema, and no quota unit is spent. */
+            /** @description Lines nested under this line. Every standard refuses them with 400 `VALIDATION_ERROR` naming the line: no format Beliq builds writes a sub-line, so send the parts as lines of their own. At most 64 levels deep with the top-level line as level 1. The 64 is Beliq's own limit, not a format rule. A deeper tree is refused with 422 `VALIDATION_ERROR` before the body is checked against this schema, and no quota unit is spent. */
             subLines?: components["schemas"]["InvoiceLine"][];
             italy?: {
                 /** @description FatturaPA Natura code. Required at a 0 % rate and refused at any other rate, except on `italy.tipoDocumento` TD16 (SdI controls 00400, 00401, 00429, 00430). An N6 code under `italy.esigibilitaIVA` S is refused (00420). Never derived from `vatCategoryCode`. */
@@ -410,8 +410,8 @@ export interface operations {
                             address: {
                                 street?: string;
                                 additionalStreet?: string;
-                                city: string;
-                                postalCode: string;
+                                city?: string;
+                                postalCode?: string;
                                 countryCode: string;
                                 state?: string;
                                 region?: string;
@@ -435,8 +435,8 @@ export interface operations {
                             address: {
                                 street?: string;
                                 additionalStreet?: string;
-                                city: string;
-                                postalCode: string;
+                                city?: string;
+                                postalCode?: string;
                                 countryCode: string;
                                 state?: string;
                                 region?: string;
@@ -514,7 +514,7 @@ export interface operations {
                                 startDate?: string;
                                 endDate?: string;
                             };
-                            /** @description Lines nested under this line, at most 64 levels deep with the top-level line as level 1. The 64 is Beliq's own limit, not a format rule. A deeper tree is refused with 422 `VALIDATION_ERROR` before the body is checked against this schema, and no quota unit is spent. */
+                            /** @description Lines nested under this line. Every standard refuses them with 400 `VALIDATION_ERROR` naming the line: no format Beliq builds writes a sub-line, so send the parts as lines of their own. At most 64 levels deep with the top-level line as level 1. The 64 is Beliq's own limit, not a format rule. A deeper tree is refused with 422 `VALIDATION_ERROR` before the body is checked against this schema, and no quota unit is spent. */
                             subLines?: components["schemas"]["InvoiceLine"][];
                             italy?: {
                                 /** @description FatturaPA Natura code. Required at a 0 % rate and refused at any other rate, except on `italy.tipoDocumento` TD16 (SdI controls 00400, 00401, 00429, 00430). An N6 code under `italy.esigibilitaIVA` S is refused (00420). Never derived from `vatCategoryCode`. */
@@ -618,10 +618,16 @@ export interface operations {
                             seller?: {
                                 personTypeCode?: "J" | "F";
                                 residenceTypeCode?: "R" | "U" | "E";
+                                givenName?: string;
+                                firstSurname?: string;
+                                secondSurname?: string;
                             };
                             buyer?: {
                                 personTypeCode?: "J" | "F";
                                 residenceTypeCode?: "R" | "U" | "E";
+                                givenName?: string;
+                                firstSurname?: string;
+                                secondSurname?: string;
                             };
                         };
                         slovenia?: Record<string, never>;
@@ -773,12 +779,38 @@ export interface operations {
                                     severity: "fatal" | "error" | "warning" | "info";
                                     location?: string;
                                     message: string;
+                                    /** @description Codes Beliq suggests for a rejected value it recognises, such as the German unit short form `m2` on a BR-CL-23 finding. No official source maps short forms to codes, so the mapping is Beliq's reading of trade usage. Beliq never changes the invoice: the right code depends on what was sold, so pick one and send it. */
+                                    hint?: {
+                                        /** @description The value the rule rejected, as it stands in the document. */
+                                        value: string;
+                                        /** @description The codes Beliq suggests for the value. Each code is on the rule's code list. */
+                                        candidates: {
+                                            code: string;
+                                            /** @description The code's name in the published code list, e.g. `square metre` for `MTK`. */
+                                            name: string;
+                                        }[];
+                                        /** @description English text for a person: the value, and the suggested codes with their names. */
+                                        text: string;
+                                    };
                                 }[];
                                 warnings: {
                                     ruleId: string;
                                     severity: "fatal" | "error" | "warning" | "info";
                                     location?: string;
                                     message: string;
+                                    /** @description Codes Beliq suggests for a rejected value it recognises, such as the German unit short form `m2` on a BR-CL-23 finding. No official source maps short forms to codes, so the mapping is Beliq's reading of trade usage. Beliq never changes the invoice: the right code depends on what was sold, so pick one and send it. */
+                                    hint?: {
+                                        /** @description The value the rule rejected, as it stands in the document. */
+                                        value: string;
+                                        /** @description The codes Beliq suggests for the value. Each code is on the rule's code list. */
+                                        candidates: {
+                                            code: string;
+                                            /** @description The code's name in the published code list, e.g. `square metre` for `MTK`. */
+                                            name: string;
+                                        }[];
+                                        /** @description English text for a person: the value, and the suggested codes with their names. */
+                                        text: string;
+                                    };
                                 }[];
                             };
                             output?: string;
@@ -1113,12 +1145,38 @@ export interface operations {
                                 severity: "fatal" | "error" | "warning" | "info";
                                 location?: string;
                                 message: string;
+                                /** @description Codes Beliq suggests for a rejected value it recognises, such as the German unit short form `m2` on a BR-CL-23 finding. No official source maps short forms to codes, so the mapping is Beliq's reading of trade usage. Beliq never changes the invoice: the right code depends on what was sold, so pick one and send it. */
+                                hint?: {
+                                    /** @description The value the rule rejected, as it stands in the document. */
+                                    value: string;
+                                    /** @description The codes Beliq suggests for the value. Each code is on the rule's code list. */
+                                    candidates: {
+                                        code: string;
+                                        /** @description The code's name in the published code list, e.g. `square metre` for `MTK`. */
+                                        name: string;
+                                    }[];
+                                    /** @description English text for a person: the value, and the suggested codes with their names. */
+                                    text: string;
+                                };
                             }[];
                             warnings: {
                                 ruleId: string;
                                 severity: "fatal" | "error" | "warning" | "info";
                                 location?: string;
                                 message: string;
+                                /** @description Codes Beliq suggests for a rejected value it recognises, such as the German unit short form `m2` on a BR-CL-23 finding. No official source maps short forms to codes, so the mapping is Beliq's reading of trade usage. Beliq never changes the invoice: the right code depends on what was sold, so pick one and send it. */
+                                hint?: {
+                                    /** @description The value the rule rejected, as it stands in the document. */
+                                    value: string;
+                                    /** @description The codes Beliq suggests for the value. Each code is on the rule's code list. */
+                                    candidates: {
+                                        code: string;
+                                        /** @description The code's name in the published code list, e.g. `square metre` for `MTK`. */
+                                        name: string;
+                                    }[];
+                                    /** @description English text for a person: the value, and the suggested codes with their names. */
+                                    text: string;
+                                };
                             }[];
                         };
                         error?: {

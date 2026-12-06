@@ -31,6 +31,8 @@ export type AccountInfo = Json200Data<'getAccount'>;
 /** Validation verdict plus the authority versions it was checked against. */
 export type ValidationResult = Json200Data<'validateInvoice'>;
 export type ValidationIssue = ValidationResult['errors'][number];
+/** Codes beliq suggests for a rejected value it recognises, e.g. the unit short form `m2` on BR-CL-23. */
+export type ValidationHint = NonNullable<ValidationIssue['hint']>;
 export type Severity = ValidationIssue['severity'];
 export type ValidationFormat = ValidationResult['format'];
 
