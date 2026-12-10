@@ -585,7 +585,7 @@ export interface operations {
                         paidAmount?: number;
                         roundingAmount?: number;
                         franceCtc?: boolean;
-                        businessProcessId?: "S8" | "B8" | "M8";
+                        businessProcessId?: "B1" | "S1" | "M1" | "B2" | "S2" | "M2" | "S3" | "B4" | "S4" | "M4" | "S5" | "S6" | "B7" | "S7" | "B8" | "S8" | "M8" | "B9" | "S9" | "M9";
                         italy?: {
                             codiceDestinatario?: string;
                             regimeFiscale?: string;
