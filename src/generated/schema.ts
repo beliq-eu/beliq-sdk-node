@@ -128,6 +128,7 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         InvoiceLine: {
+            id?: string;
             description: string;
             quantity: number;
             unitCode: string;
@@ -470,6 +471,7 @@ export interface operations {
                             };
                         };
                         lines: {
+                            id?: string;
                             description: string;
                             quantity: number;
                             unitCode: string;
