@@ -82,6 +82,8 @@ new Beliq({ apiKey: 'blq_live_...', baseUrl: 'https://api.beliq.eu' }); // where
 
 Keys are prefixed `blq_live_` (production, draws your plan quota) or `blq_test_` (sandbox, separate free allowance, watermarked output). `client.livemode` reports the mode from the key prefix before any request; generate and convert results also carry the authoritative `meta.livemode` from the response.
 
+An admin key (`blq_admin_`) is refused when the client is constructed: the API takes it on its [Management routes](https://docs.beliq.eu/api-reference/management/) only, which this client does not call.
+
 ```ts
 const beliq = new Beliq({ apiKey: process.env.BELIQ_API_KEY! });
 if (!beliq.livemode) console.warn('running against the sandbox');

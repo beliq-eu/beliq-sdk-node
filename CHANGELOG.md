@@ -4,6 +4,36 @@
 resolves 0.4.x and never reaches 0.5.0. Additive spec syncs ship as patches for
 that reason, and a minor is reserved for a change that needs consumers to opt in.
 
+## 0.7.7 - 2026-12-14
+
+- The client refuses an admin API key (`blq_admin_`) when it is constructed,
+  with an error that names the Management routes and asks for a data key
+  (`blq_live_` or `blq_test_`). The API takes an admin key on its Management
+  routes only, which this client does not call, and refuses it on every route
+  the client does call, so the refusal takes away nothing that worked. Before,
+  the client took an admin key as a live data key.
+- The vendored `openapi.json` is document `0.37.0` of the API, up from
+  `0.30.0`. What changed for this client:
+  - `ApiErrorCode` gains `API_KEY_KIND_MISMATCH` (403), sent for a key of
+    the wrong kind for the route, and `KEY_MANAGED_IN_DASHBOARD` (403), sent
+    on the Management routes. Neither is retried.
+  - Invoice lines take an optional `id` (BT-126); lines and tax summary rows
+    take an optional `italy.natura`; `italy.codiceDestinatario` accepts
+    upper-case letters and digits only; `businessProcessId` (BT-23) takes
+    the twenty codes of AFNOR XP Z12-012; seller and buyer `city` and
+    `postalCode` are optional; `spain.seller` and `spain.buyer` take
+    `givenName`, `firstSurname` and `secondSurname`.
+  - A finding in `errors` or `warnings` can carry `hint` (`ValidationHint`):
+    the rejected value, the codes beliq suggests for it, and a sentence for a
+    person.
+  - The parse result gains an optional `pdfInput` object.
+  - The document describes the Management routes (`/v1/org`, `/v1/setup`,
+    `/v1/api-keys`), which take an admin key. The client has no method for
+    them.
+- The timeout comments say where the 90 s default sits against the API's own
+  times. The default did not change.
+- CI and the release run on Node 26. `engines.node` stays `>=20.15`.
+
 ## 0.7.6 - 2026-11-17
 
 - The vendored `openapi.json` is document `0.30.0` of the API, up from
