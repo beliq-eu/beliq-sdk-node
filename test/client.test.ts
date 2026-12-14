@@ -289,6 +289,15 @@ describe('Beliq client', () => {
     expect(new Beliq({ apiKey: 'blq_legacykey' }).livemode).toBe(true);
   });
 
+  it('refuses an admin key at construction', () => {
+    expect(() => new Beliq({ apiKey: 'blq_admin_abc' })).toThrow(
+      /admin API key \(blq_admin_\).*Management routes only.*data API key \(blq_live_ or blq_test_\)/,
+    );
+    // The kind is the prefix up to its underscore: a data key whose secret merely
+    // contains the letters is not refused.
+    expect(new Beliq({ apiKey: 'blq_live_admin_abc' }).livemode).toBe(true);
+  });
+
   it('generate({ seal: true }) requests JSON mode and returns the sha256 + validationResult', async () => {
     const xmlDoc = '<?xml version="1.0"?><rsm:CrossIndustryInvoice/>';
     const bytes = new TextEncoder().encode(xmlDoc);

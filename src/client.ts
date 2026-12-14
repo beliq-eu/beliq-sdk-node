@@ -30,6 +30,17 @@ import type {
 /** blq_test_ marks a sandbox key; the server derives livemode from this exact prefix. */
 const TEST_KEY_PREFIX = 'blq_test_';
 
+/**
+ * blq_admin_ marks an admin key. The API takes it on its Management routes only and
+ * answers 403 API_KEY_KIND_MISMATCH on every route this client calls.
+ */
+const ADMIN_KEY_PREFIX = 'blq_admin_';
+
+const ADMIN_KEY_REFUSED =
+  'beliq: this is an admin API key (blq_admin_). The API takes it on the Management routes only ' +
+  '(https://docs.beliq.eu/api-reference/management/), which this client does not call. ' +
+  'Pass a data API key (blq_live_ or blq_test_).';
+
 export interface BeliqOptions {
   /** API key from the beliq dashboard (API Keys). */
   apiKey: string;
@@ -285,13 +296,15 @@ export class Beliq {
 
   /**
    * True for a live key, false for a blq_test_ sandbox key, derived from the key
-   * prefix (the same rule the server applies). Available before any request; the
+   * prefix as the server derives it for a data key: every data key but a blq_test_
+   * one is live, a legacy blq_ key included. Available before any request; the
    * per-response x-beliq-livemode header is surfaced on generate/convert meta.
    */
   readonly livemode: boolean;
 
   constructor(options: BeliqOptions) {
     if (!options?.apiKey) throw new Error('beliq: apiKey is required');
+    if (options.apiKey.startsWith(ADMIN_KEY_PREFIX)) throw new Error(ADMIN_KEY_REFUSED);
     const fetchImpl = options.fetch ?? globalThis.fetch;
     if (typeof fetchImpl !== 'function') {
       throw new Error('beliq: no global fetch available; pass options.fetch');
