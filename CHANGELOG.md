@@ -4,6 +4,12 @@
 resolves 0.4.x and never reaches 0.5.0. Additive spec syncs ship as patches for
 that reason, and a minor is reserved for a change that needs consumers to opt in.
 
+## 0.7.8 - 2026-12-16
+
+- The package description on npm is beliq's short product sentence plus
+  "Official Node.js SDK.", 180 characters. Before, it was the long sentence,
+  which npm cut off at 255 characters, mid-word. No code changed.
+
 ## 0.7.7 - 2026-12-14
 
 - The client refuses an admin API key (`blq_admin_`) when it is constructed,
