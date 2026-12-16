@@ -1,6 +1,6 @@
 {
   "name": "@beliq/sdk",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "description": "European e-invoicing API: generate, validate, parse, convert and deliver (in development) e-invoices, each format checked against the highest standard it has. Official Node.js SDK.",
   "keywords": [
     "beliq",
