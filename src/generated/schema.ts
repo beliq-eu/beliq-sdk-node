@@ -475,6 +475,7 @@ export interface operations {
                             vatId?: string;
                             taxId?: string;
                             registrationId?: string;
+                            registrationSchemeId?: string;
                             /** Format: email */
                             email?: string;
                             phone?: string;
@@ -500,6 +501,7 @@ export interface operations {
                             vatId?: string;
                             taxId?: string;
                             registrationId?: string;
+                            registrationSchemeId?: string;
                             /** Format: email */
                             email?: string;
                             phone?: string;
