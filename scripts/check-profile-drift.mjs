@@ -87,6 +87,7 @@ for (const line of block[1].split('\n')) {
   const parsed = row.match(/^"([^"]+)":\s*(.+?),?$/);
   if (!parsed) fail(`cannot read this row of ALLOWED_PROFILES_FOR_STANDARD: ${row}`);
   const [, standard, value] = parsed;
+  // eslint-disable-next-line security/detect-unsafe-regex -- linear: a quoted name holds no quote, so each match has one split (about 1 ms on 500,000 characters). It reads a file of the local engine checkout that BELIQ_ENGINE_PATH names.
   const literal = value.match(/^\{((?:"[^"]+"(?:,\s*)?)+)\}$/);
   const call = value.match(/^([A-Za-z_][A-Za-z0-9_]*)\(\)$/);
   if (literal) {

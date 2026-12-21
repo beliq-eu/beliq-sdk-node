@@ -89,6 +89,7 @@
     "@eslint/js": "^10.0.0",
     "@types/node": "^20.14.0",
     "eslint": "^10.0.0",
+    "eslint-plugin-security": "^4.2.1",
     "openapi-typescript": "^7.4.0",
     "tsup": "^9.0.0",
     "typescript": "^5.5.4",
