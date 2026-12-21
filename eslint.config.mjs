@@ -19,8 +19,9 @@ export default tseslint.config(
       // those keys against the object's type, so almost every finding would be noise.
       'security/detect-object-injection': 'off',
       // It flags every file read or write whose path is not a literal. Tests, scripts and
-      // examples run on a developer's machine with paths the developer names, so it is off
-      // there. The block below turns it on for `src/`, which runs inside someone else's process.
+      // examples set their own paths or take them from the person or workflow that runs them,
+      // so it is off there. The block below turns it on for `src/`, which runs inside someone
+      // else's process.
       'security/detect-non-literal-fs-filename': 'off',
     },
   },
