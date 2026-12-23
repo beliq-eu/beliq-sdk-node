@@ -82,6 +82,8 @@ new Beliq({ apiKey: 'blq_live_...', baseUrl: 'https://api.beliq.eu' }); // where
 
 Keys are prefixed `blq_live_` (production, draws your plan quota) or `blq_test_` (sandbox, separate free allowance, watermarked output). `client.livemode` reports the mode from the key prefix before any request; generate and convert results also carry the authoritative `meta.livemode` from the response.
 
+Every request carries the key, so the client takes a `baseUrl` on https only, or on plain http to `localhost`, `127.0.0.1` or `[::1]`, and refuses another one when it is constructed. It refuses a redirect too, rather than send the key on to the host it names.
+
 An admin key (`blq_admin_`) is refused when the client is constructed: the API takes it on its [Management routes](https://docs.beliq.eu/api-reference/management/) only, which this client does not call.
 
 ```ts

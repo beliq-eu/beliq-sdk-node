@@ -299,6 +299,9 @@ export async function send(
         method: req.method,
         headers,
         body,
+        // fetch would send the key on to the redirect's target, whatever host that is.
+        // beliq's API routes never redirect.
+        redirect: 'error',
         signal: controller.signal,
       });
 

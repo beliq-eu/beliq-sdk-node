@@ -38,9 +38,7 @@ export const DEFAULT_RETRY_BUDGET_MS = 900_000;
 
 /**
  * Every `standard` POST /v1/generate accepts, in the order its enum lists them.
- * The four national formats are Schema-checked: their authority publishes a
- * schema and no machine-readable business rules, so beliq checks structure and
- * says so. GET /v1/rulesets carries each one's badge.
+ * GET /v1/rulesets carries each one's badge, which says how deep its check goes.
  */
 export const LIVE_GENERATE_STANDARDS = [
   'xrechnung',

@@ -44,7 +44,10 @@ const ADMIN_KEY_REFUSED =
 export interface BeliqOptions {
   /** API key from the beliq dashboard (API Keys). */
   apiKey: string;
-  /** The base URL the client sends its API requests to. Defaults to https://api.beliq.eu. */
+  /**
+   * The base URL the client sends its API requests to. Defaults to https://api.beliq.eu.
+   * It must use https, except on localhost, 127.0.0.1 or [::1].
+   */
   baseUrl?: string;
   /** How to send the key: 'header' => X-API-Key (default), 'bearer' => Authorization. */
   auth?: 'header' | 'bearer';
@@ -227,6 +230,25 @@ export interface ConvertResult {
 
 // A loop, not /\/+$/: that regex is quadratic on a long run of slashes followed by
 // another character (https://github.com/beliq-eu/beliq-sdk-node/security/code-scanning/1).
+/** Hosts plain HTTP may reach: a local API in development or a test. */
+const LOOPBACK_HOSTS: ReadonlySet<string> = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+const BASE_URL_REFUSED =
+  'beliq: baseUrl must be an https URL, or an http URL on localhost, 127.0.0.1 or [::1]. ' +
+  'Every request carries the API key.';
+
+function checkBaseUrl(baseUrl: string): void {
+  let url: URL;
+  try {
+    url = new URL(baseUrl);
+  } catch {
+    throw new Error(BASE_URL_REFUSED);
+  }
+  const allowed =
+    url.protocol === 'https:' || (url.protocol === 'http:' && LOOPBACK_HOSTS.has(url.hostname));
+  if (!allowed) throw new Error(BASE_URL_REFUSED);
+}
+
 function trimTrailingSlashes(url: string): string {
   let end = url.length;
   while (end > 0 && url[end - 1] === '/') end--;
@@ -309,10 +331,12 @@ export class Beliq {
     if (typeof fetchImpl !== 'function') {
       throw new Error('beliq: no global fetch available; pass options.fetch');
     }
+    const baseUrl = options.baseUrl ?? DEFAULT_BASE_URL;
+    checkBaseUrl(baseUrl);
     this.livemode = !options.apiKey.startsWith(TEST_KEY_PREFIX);
     this.#config = {
       apiKey: options.apiKey,
-      baseUrl: trimTrailingSlashes(options.baseUrl ?? DEFAULT_BASE_URL),
+      baseUrl: trimTrailingSlashes(baseUrl),
       auth: options.auth ?? 'header',
       fetchImpl,
       timeoutMs: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
