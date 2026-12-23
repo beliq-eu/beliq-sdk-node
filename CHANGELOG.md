@@ -4,7 +4,7 @@
 resolves 0.4.x and never reaches 0.5.0. Additive spec syncs ship as patches for
 that reason, and a minor is reserved for a change that needs consumers to opt in.
 
-## 0.7.9 - unreleased
+## 0.7.9 - 2026-12-23
 
 - The client refuses a redirect. Before, `fetch` followed one and sent the
   request on with its `X-API-Key` header to whatever host the redirect named.
@@ -16,6 +16,15 @@ that reason, and a minor is reserved for a change that needs consumers to opt in
   carries the API key, which plain http sends in clear text. The error does not
   repeat the URL, which may hold credentials. Before, any URL was taken, and
   an unparsable one failed on each request instead.
+- The vendored `openapi.json` is document `0.38.0` of the API, up from
+  `0.37.0`. What changed for this client:
+  - `generate()`'s `invoice.seller` and `invoice.buyer` take an optional
+    `registrationSchemeId`, the scheme of `registrationId` (BT-30-1 and
+    BT-47-1), 1 to 10 characters.
+  - The description of `POST /v1/convert` says that a conversion from CII to
+    UBL or from UBL to CII is compared with its source term by term, and that
+    a term the output loses or adds is a 422 `CONVERSION_LOSSY_FAILCLOSED`,
+    a code the spec already listed. No method changes.
 
 ## 0.7.8 - 2026-12-16
 
