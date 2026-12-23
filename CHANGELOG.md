@@ -4,6 +4,19 @@
 resolves 0.4.x and never reaches 0.5.0. Additive spec syncs ship as patches for
 that reason, and a minor is reserved for a change that needs consumers to opt in.
 
+## 0.7.9 - unreleased
+
+- The client refuses a redirect. Before, `fetch` followed one and sent the
+  request on with its `X-API-Key` header to whatever host the redirect named.
+  beliq's API routes never redirect, so the refusal takes away nothing that
+  worked. A refused redirect throws `fetch failed` and is retried by count, as
+  any thrown error that came after the request was sent.
+- The client refuses a `baseUrl` that is not https when it is constructed,
+  except plain http on `localhost`, `127.0.0.1` or `[::1]`. Every request
+  carries the API key, which plain http sends in clear text. The error does not
+  repeat the URL, which may hold credentials. Before, any URL was taken, and
+  an unparsable one failed on each request instead.
+
 ## 0.7.8 - 2026-12-16
 
 - The package description on npm is beliq's short product sentence plus
