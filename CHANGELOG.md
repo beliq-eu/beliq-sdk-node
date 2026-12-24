@@ -4,6 +4,18 @@
 resolves 0.4.x and never reaches 0.5.0. Additive spec syncs ship as patches for
 that reason, and a minor is reserved for a change that needs consumers to opt in.
 
+## 0.8.0 - unreleased
+
+A minor, because code that reads `invoiceId` from a `GenerateResponse` stops
+compiling, and a `^0.7.0` range does not reach a minor.
+
+- The vendored `openapi.json` is document `0.39.0` of the API, up from
+  `0.38.0`. What changed for this client:
+  - `GenerateResponse`, the `data` of `POST /v1/generate`'s JSON answer, has no
+    `invoiceId`. The API stopped sending it on 2026-12-23. It was an empty
+    string on every answer and named nothing. `generate()` never read it, so
+    `GenerateResult` does not change.
+
 ## 0.7.9 - 2026-12-23
 
 - The client refuses a redirect. Before, `fetch` followed one and sent the
