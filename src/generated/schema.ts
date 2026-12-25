@@ -776,7 +776,6 @@ export interface operations {
                     "application/json": {
                         success: boolean;
                         data?: {
-                            invoiceId: string;
                             format: string;
                             standard: string;
                             profile: string;

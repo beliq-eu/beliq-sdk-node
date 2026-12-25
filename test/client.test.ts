@@ -305,7 +305,6 @@ describe('Beliq client', () => {
     const envelope = JSON.stringify({
       success: true,
       data: {
-        invoiceId: '',
         format: 'cii',
         standard: 'xrechnung',
         profile: 'xrechnung',
